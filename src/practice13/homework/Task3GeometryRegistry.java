@@ -143,7 +143,6 @@ public class Task3GeometryRegistry {
 
         System.out.println("================ 📐 РЕЄСТР ГЕОМЕТРИЧНИХ ФІГУР ================");
 
-        // Дублікат ID
         if (!registry.addShape(new Circle("C-1", "Жовтий", 10.0))) {
             System.out.println("  ⚠️ Відхилено дублікат ID: C-1 вже існує в реєстрі!");
         }
@@ -161,8 +160,6 @@ public class Task3GeometryRegistry {
 
         System.out.println();
         System.out.println("--- Очищення малих фігур (площа < 10.0) через Iterator ---");
-
-        // Запам'ятовуємо id до видалення, щоб потім вивести, що саме видалено
         Map<String, Shape> before = new TreeMap<>(registry.getShapesCopy());
         int removed = registry.removeSmallShapes(10.0);
         HashMap<String, Shape> after = registry.getShapesCopy();
@@ -183,7 +180,6 @@ public class Task3GeometryRegistry {
         System.out.println();
         System.out.println("--- Зведена аналітика (HashMap) ---");
 
-        // TreeMap — лише для стабільного порядку виводу
         StringBuilder areas = new StringBuilder();
         for (Map.Entry<String, Double> e : new TreeMap<>(registry.getAreaByType()).entrySet()) {
             if (areas.length() > 0) areas.append(", ");

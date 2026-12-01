@@ -30,7 +30,6 @@ public class Task1StudentGradeBook {
         System.out.println();
         System.out.println("--- Очищення нескладених предметів (< 60) через Iterator ---");
 
-        // Запам'ятовуємо, що буде видалено, лише для красивого виводу
         StringBuilder removedNames = new StringBuilder();
         for (Map.Entry<String, Integer> e : book.getGradesCopy().entrySet()) {
             if (e.getValue() < 60) {
